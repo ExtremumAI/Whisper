@@ -37,13 +37,13 @@ pip install -r requirements.txt
 
 ```bash
 python training/main.py --config configs/laryngeal_winner.yaml \
-  --data_root <PATH_TO_LARYNGEAL> --seed 42
+  --data_root <PATH_TO_DATASET> --seed 42
 ```
 
 **Train the from-scratch ViT baseline:**
 
 ```bash
-python training/main_baseline.py --data_root <PATH_TO_LARYNGEAL> --seed 42
+python training/main_baseline.py --data_root <PATH_TO_DATASET> --seed 42
 ```
 
 **Evaluate classification + faithfulness (deletion/insertion):**
