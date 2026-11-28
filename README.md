@@ -25,7 +25,7 @@ The bridge head matches the direct classification head on both datasets, so the 
 └── checkpoints/     # links to pretrained winner checkpoints
 ```
 
-##Installation
+## Installation
 
 ```bash
 pip install -r requirements.txt
