@@ -28,8 +28,6 @@ The bridge head matches the direct classification head on both datasets, so the 
 ## Installation
 
 ```bash
-git clone https://github.com/ExtremumAI/Whisper.git
-cd Whisper
 pip install -r requirements.txt
 ```
 
