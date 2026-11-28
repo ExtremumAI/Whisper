@@ -15,7 +15,7 @@ The bridge head matches the direct classification head on both datasets, so the 
 ## Repository Structure
 
 ```
-├── models/          # ViT-B/16 backbone, Layer3Bridge v2, DEC branch
+├── models/          # ViT, Bridge, DEC branch
 ├── training/        # training entry points (WHISPERs & baselines), trainer
 ├── evaluation/      # classification + deletion/insertion faithfulness, per-class metrics
 ├── anchors/         # text-prototype construction (term+description anchors, M = 3 per class)
