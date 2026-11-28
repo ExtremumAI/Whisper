@@ -2,6 +2,8 @@
 
 # Whisper: Simple Semantic Guidance for Multi-Granularity Medical Image Understanding
 
+Official implementation of **"WHISPERs: Semantic-Guided Multi-Task Learning for Interpretable Medical Image Classification"** (submitted to *IEEE Transactions on Medical Imaging*).
+
 Whisper is a multi-task learning framework for medical image classification that jointly optimizes image-level classification and patch-level subtype clustering. It bridges medical text embeddings with visual patch features through cross-modal attention, requiring only a single medical term per class—no pretraining or image-text paired data needed.
 
 ## Installation
