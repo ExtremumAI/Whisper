@@ -12,7 +12,7 @@ WHISPERs is a **from-scratch** multi-task Vision Transformer (ViT-B/16) that cou
 
 The bridge head matches the direct classification head on both datasets, so the interpretable pathway is obtained **at no accuracy cost and without any large-scale pretraining**.
 
-## 2. Repository Structure
+## Repository Structure
 
 ```
 ├── models/          # ViT-B/16 backbone, Layer3Bridge v2, DEC branch
