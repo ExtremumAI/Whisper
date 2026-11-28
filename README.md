@@ -35,9 +35,10 @@ pip install -r requirements.txt
 
 **Train WHISPERs (winner configuration):**
 
+
 ```bash
-python training/main.py --config configs/winner.yaml \
-  --data_root <PATH_TO_DATASET> --seed 42
+python training/main.py --config configs/kvasir_winner.yaml \
+  --data_root <PATH_TO_KVASIR> --seed 42
 ```
 
 **Train the from-scratch ViT baseline:**
