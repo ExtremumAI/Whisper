@@ -60,26 +60,31 @@ python figures/fig2_heatmaps.py ...          # Fig. 2 attention maps
 python figures/fig3_anchor_geometry.py ...   # Fig. 3 anchor-geometry boxplot
 ```
 
+## 6. Anchors and the Full Encoder Table
 
+- The complete **term + description anchor lists** used for both datasets are defined in [`anchors/`](anchors/).
+- The **full metrics of all 6 text encoders × 2 anchor styles**, including the random-embedding control, are provided in [`results/encoder_full_table.csv`](results/encoder_full_table.csv). (Random-control classification and faithfulness numbers come from the plain and `_rollout` run groups, respectively.)
 
+## 7. Checkpoints
 
-## Citation
+Winner checkpoints (laryngeal: BiomedBERT-FT + term+desc; Kvasir: BiomedBERT + term+desc) are available at [TODO: Zenodo / Hugging Face link]. See [`checkpoints/README.md`](checkpoints/README.md).
 
-If you find this work useful, please cite:
+## 8. Citation
 
 ```bibtex
-@article{
-  title   = {Whisper: Semantic-Guided Multi-Granularity Learning for Medical Image Classification},
-  author  = {Zhen Jiang, Yan Zhang, Shuxin Yin, Zhaoyan Yu, Liang Sun},
-  journal = {},
+@article{whispers,
+  title   = {WHISPERs: Semantic-Guided Multi-Task Learning for Interpretable Medical Image Classification},
+  author  = {Jiang, Zhen and Zhang, Yan and Zhao, Meng and Cui, Xiaobo and Sun, Liang},
+  journal = {IEEE Transactions on Medical Imaging},
+  note    = {submitted},
   year    = {2026}
 }
 ```
 
+## 9. Contact
+
+Questions: [邮箱] / [邮箱] (corresponding authors), or open an issue.
+
 ## License
 
-[Apache License 2.0](LICENSE)
-
-## Disclaimer
-
-This software is intended for research purposes only and has not been approved for clinical use. The authors make no warranties regarding the accuracy or reliability of the model outputs for any medical application.
+[TODO: MIT / Apache-2.0] — see [LICENSE](LICENSE).ded for research purposes only and has not been approved for clinical use. The authors make no warranties regarding the accuracy or reliability of the model outputs for any medical application.
