@@ -12,6 +12,19 @@ WHISPERs is a **from-scratch** multi-task Vision Transformer (ViT-B/16) that cou
 
 The bridge head matches the direct classification head on both datasets, so the interpretable pathway is obtained **at no accuracy cost and without any large-scale pretraining**.
 
+## 2. Repository Structure
+
+```
+├── models/          # ViT-B/16 backbone, Layer3Bridge v2, DEC branch
+├── training/        # training entry points (WHISPERs & baselines), trainer
+├── evaluation/      # classification + deletion/insertion faithfulness, per-class metrics
+├── anchors/         # text-prototype construction (term+description anchors, M = 3 per class)
+├── configs/         # winner configurations and all ablation sweeps
+├── results/         # all tables reported in the paper (CSV)
+├── figures/         # scripts reproducing Fig. 2 (attention maps) and Fig. 3 (anchor geometry)
+└── checkpoints/     # links to pretrained winner checkpoints
+```
+
 ## Installation
 
 ```bash
