@@ -60,12 +60,12 @@ python figures/fig2_heatmaps.py ...          # Fig. 2 attention maps
 python figures/fig3_anchor_geometry.py ...   # Fig. 3 anchor-geometry boxplot
 ```
 
-## 6. Anchors and the Full Encoder Table
+## Anchors and the Full Encoder Table
 
 - The complete **term + description anchor lists** used for both datasets are defined in [`anchors/`](anchors/).
 - The **full metrics of all 6 text encoders × 2 anchor styles**, including the random-embedding control, are provided in [`results/encoder_full_table.csv`](results/encoder_full_table.csv). (Random-control classification and faithfulness numbers come from the plain and `_rollout` run groups, respectively.)
 
-## 7. Checkpoints
+## Checkpoints
 
 Winner checkpoints (laryngeal: BiomedBERT-FT + term+desc; Kvasir: BiomedBERT + term+desc) are available at [TODO: Zenodo / Hugging Face link]. See [`checkpoints/README.md`](checkpoints/README.md).
 
