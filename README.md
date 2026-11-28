@@ -33,7 +33,7 @@ pip install -r requirements.txt
 
 ## Quick Start
 
-**Train WHISPERs (laryngeal winner configuration):**
+**Train WHISPERs (winner configuration):**
 
 ```bash
 python training/main.py --config configs/laryngeal_winner.yaml \
