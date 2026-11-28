@@ -31,65 +31,36 @@ The bridge head matches the direct classification head on both datasets, so the 
 pip install -r requirements.txt
 ```
 
-## Usage
+## Quick Start
+
+**Train WHISPERs (laryngeal winner configuration):**
 
 ```bash
-# Full Whisper (classification + semantic bridge + clustering)
-python main.py \
-    --train_dir /path/to/train \
-    --val_dir /path/to/val \
-    --text_embedding_path /path/to/text_embeddings.npy \
-    --tasks classification semantic clustering \
-    --ablation_mode full \
-    --vit_num_labels 6 \
-    --save_dir ./saved_models/whisper_full
-
-# Baseline (ViT + DEC, no semantic bridge)
-python main.py \
-    --train_dir /path/to/train \
-    --val_dir /path/to/val \
-    --tasks classification clustering \
-    --vit_num_labels 6 \
-    --save_dir ./saved_models/baseline
-
-# Ablation: random attention bridge
-python main.py \
-    --train_dir /path/to/train \
-    --val_dir /path/to/val \
-    --text_embedding_path /path/to/text_embeddings.npy \
-    --tasks classification semantic clustering \
-    --ablation_mode random_attention \
-    --vit_num_labels 6 \
-    --save_dir ./saved_models/ablation_random
-
-# Extract text embeddings (BioBERT)
-python features/extract_text_embeddings.py \
-    --terms "chorditis" "vocal fold polyp" "leukoplakia" \
-    --output_path text_embeddings.npy
+python training/main.py --config configs/laryngeal_winner.yaml \
+  --data_root <PATH_TO_LARYNGEAL> --seed 42
 ```
 
-## Project Structure
+**Train the from-scratch ViT baseline:**
 
+```bash
+python training/main_baseline.py --data_root <PATH_TO_LARYNGEAL> --seed 42
 ```
-Whisper/
-├── main.py                          # Training entry point
-├── trainer.py                       # JointTrainer: multi-task training loop
-├── models/
-│   ├── vit.py                       # ViT backbone with MaskedAttention
-│   ├── dec.py                       # Deep Embedded Clustering (DEC) module
-│   ├── cross_attention.py           # Cross-attention module
-│   ├── semantic_bridge.py           # Semantic bridge (full Whisper)
-│   ├── random_attention_bridge.py   # Ablation: random attention bridge
-│   └── fixed_text_bridge.py         # Ablation: fixed text embedding bridge
-├── losses/
-│   └── classification_loss.py       # Classification loss functions
-├── utils/
-│   ├── customdatasetloader.py       # Dataset loader (ImageFolder + ViT processor)
-│   ├── dec_utils.py                 # DEC utilities (cluster accuracy, target dist.)
-│   └── utils.py                     # General utilities (EarlyStopping, GradNorm, etc.)
-└── features/
-    └── extract_text_embeddings.py   # BioBERT-based text embedding extraction
+
+**Evaluate classification + faithfulness (deletion/insertion):**
+
+```bash
+python evaluation/evaluate_dual.py --ckpt <CKPT_DIR> --data_root <PATH>
 ```
+
+**Reproduce the figures:**
+
+```bash
+python figures/fig2_heatmaps.py ...          # Fig. 2 attention maps
+python figures/fig3_anchor_geometry.py ...   # Fig. 3 anchor-geometry boxplot
+```
+
+
+
 
 ## Citation
 
