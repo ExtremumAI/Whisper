@@ -31,10 +31,13 @@ The bridge head matches the direct classification head on both datasets, so the 
 pip install -r requirements.txt
 ```
 
+## Data Preparation
+
+- **Kvasir**: download from the official site (https://datasets.simula.no/kvasir/) and arrange as `DATA_ROOT/<class_name>/*.jpg`. We use an 8:1:1 split (6,400 / 800 / 800; 800 / 100 / 100 per class) and evaluate on the validation split; the exact train / val / test file lists used in the paper are provided in [`splits/`](splits/).
+
 ## Quick Start
 
 **Train WHISPERs (winner configuration):**
-
 
 ```bash
 python training/main.py --config configs/kvasir_winner.yaml \
