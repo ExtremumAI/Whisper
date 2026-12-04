@@ -37,18 +37,21 @@ pip install -r requirements.txt
 
 ## Quick Start
 
-**Train WHISPERs (winner configuration):**
+**Train WHISPERs (Kvasir winner configuration):**
 
 ```bash
 python training/main.py --config configs/kvasir_winner.yaml \
-  --data_root <PATH_TO_KVASIR> --seed 42
+  --data_root <PATH_TO_KVASIR> --split_dir splits/ --seed 42
 ```
 
 **Train the from-scratch ViT baseline:**
 
 ```bash
-python training/main_baseline.py --data_root <PATH_TO_DATASET> --seed 42
+python training/main_baseline.py --data_root <PATH_TO_KVASIR> \
+  --split_dir splits/ --seed 42
 ```
+
+To train on your own dataset (e.g., laryngeal images), use `configs/laryngeal_winner.yaml` and point `--data_root` to your data; all configurations transfer unchanged.
 
 **Evaluate classification + faithfulness (deletion/insertion):**
 
@@ -68,16 +71,12 @@ python figures/fig3_anchor_geometry.py ...   # Fig. 3 anchor-geometry boxplot
 - The complete **term + description anchor lists** used for both datasets are defined in [`anchors/`](anchors/).
 - The **full metrics of all 6 text encoders × 2 anchor styles**, including the random-embedding control, are provided in [`results/encoder_full_table.csv`](results/encoder_full_table.csv). (Random-control classification and faithfulness numbers come from the plain and `_rollout` run groups, respectively.)
 
-## Checkpoints
-
-Winner checkpoints (laryngeal: BiomedBERT-FT + term+desc; Kvasir: BiomedBERT + term+desc) are available at [TODO: Zenodo / Hugging Face link]. See [`checkpoints/README.md`](checkpoints/README.md).
-
-## 8. Citation
+## Citation
 
 ```bibtex
 @article{whispers,
   title   = {WHISPERs: Semantic-Guided Multi-Task Learning for Interpretable Medical Image Classification},
-  author  = {Jiang, Zhen and Zhang, Yan and Zhao, Meng and Cui, Xiaobo and Sun, Liang},
+  author  = {Jiang Zhen， and Zhang, Yan and Zhao, Meng and Cui, Xiaobo and Sun, Liang},
   journal = {IEEE Transactions on Medical Imaging},
   note    = {submitted},
   year    = {2026}
@@ -86,8 +85,8 @@ Winner checkpoints (laryngeal: BiomedBERT-FT + term+desc; Kvasir: BiomedBERT + t
 
 ## 9. Contact
 
-Questions: [邮箱] / [邮箱] (corresponding authors), or open an issue.
+Questions: sunliang@sdfmu.edu.cn (corresponding authors), or open an issue.
 
 ## License
 
-[TODO: MIT / Apache-2.0] — see [LICENSE](LICENSE).ded for research purposes only and has not been approved for clinical use. The authors make no warranties regarding the accuracy or reliability of the model outputs for any medical application.
+(Http://www.apache.org/licenses/LICENSE-2.0) — see [LICENSE](LICENSE).ded for research purposes only and has not been approved for clinical use. The authors make no warranties regarding the accuracy or reliability of the model outputs for any medical application.
